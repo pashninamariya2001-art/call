@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3 шага к успеху</title>
+
+    <style>
+        /*
+         * ============================================================
+         * DESIGN SYSTEM
+         * ============================================================
+         */
+
+        :root {
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --accent: #F45224;
+            --accent-dark: #d93f16;
+            --gray: #F5F5F5;
+            --gray-dark: #777777;
+            --border: #E8E8E8;
+            --success: #2E9B62;
+            --danger: #F45224;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--white);
+            color: var(--black);
+            font-family: "Bounded", Arial, sans-serif;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .app {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 100vh;
+            padding: 48px;
+            display: none;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /*
+         * ============================================================
+         * SCREEN 1 — START
+         * ============================================================
+         */
+
+        .start-screen {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .start-title {
+            max-width: 800px;
+            margin: 0;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: .95;
+            font-weight: 900;
+        }
+
+        .start-title span {
+            color: var(--accent);
+        }
+
+        .start-description {
+            max-width: 720px;
+            margin: 32px auto;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        .rules {
+            width: 100%;
+            max-width: 720px;
+            padding: 24px 30px;
+            border-radius: var(--radius);
+            background: var(--gray);
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .rules-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .rules ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .rules li::marker {
+            color: var(--accent);
+        }
+
+        /*
+         * ============================================================
+         * AVATAR
+         * ============================================================
+         */
+
+        .avatar-wrapper {
+            width: 280px;
+            height: 280px;
+            margin: 20px auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            position: relative;
+            background:
+                radial-gradient(
+                    circle at 35% 25%,
+                    #ffe1bd 0%,
+                    #f3b17d 48%,
+                    #d98655 100%
+                );
+
+            box-shadow:
+                0 25px 50px rgba(0,0,0,.15),
+                inset 0 -10px 20px rgba(0,0,0,.08);
+
+            transition:
+                transform .5s ease,
+                filter .5s ease,
+                background .5s ease;
+        }
+
+        /* hair */
+
+        .avatar::before {
+            content: "";
+            position: absolute;
+            width: 205px;
+            height: 115px;
+            left: 12px;
+            top: -25px;
+            background: #29211d;
+            border-radius: 55% 55% 40% 40%;
+            z-index: 2;
+        }
+
+        /* ears */
+
+        .avatar::after {
+            content: "";
+            position: absolute;
+            width: 38px;
+            height: 55px;
+            left: -12px;
+            top: 90px;
+            border-radius: 50%;
+            background: #e3a06e;
+            box-shadow: 216px 0 0 #e3a06e;
+        }
+
+        .avatar-face {
+            position: absolute;
+            z-index: 3;
+            inset: 0;
+        }
+
+        .eye {
+            position: absolute;
+            width: 42px;
+            height: 52px;
+            background: white;
+            border-radius: 50%;
+            top: 80px;
+            transition: .5s ease;
+        }
+
+        .eye.left {
+            left: 55px;
+        }
+
+        .eye.right {
+            right: 55px;
+        }
+
+        .pupil {
+            position: absolute;
+            width: 17px;
+            height: 22px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            left: 13px;
+            top: 17px;
+            transition: .5s ease;
+        }
+
+        .brow {
+            position: absolute;
+            width: 48px;
+            height: 9px;
+            background: #35241d;
+            border-radius: 10px;
+            top: 68px;
+            transition: .5s ease;
+        }
+
+        .brow.left {
+            left: 52px;
+        }
+
+        .brow.right {
+            right: 52px;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 65px;
+            height: 25px;
+            left: calc(50% - 32px);
+            top: 154px;
+            border-bottom: 5px solid #6f342a;
+            border-radius: 0 0 50px 50px;
+            transition: .5s ease;
+        }
+
+        /*
+         * Neutral
+         */
+
+        .avatar.neutral {
+            transform: translateY(0);
+        }
+
+        /*
+         * Happy
+         */
+
+        .avatar.happy {
+            transform: translateY(-7px) scale(1.02);
+        }
+
+        .avatar.happy .mouth {
+            height: 38px;
+            background: #fff;
+            border: 0;
+            border-radius: 0 0 50px 50px;
+        }
+
+        /*
+         * Skeptical
+         */
+
+        .avatar.skeptical .brow.left {
+            transform: rotate(-15deg);
+        }
+
+        .avatar.skeptical .brow.right {
+            transform: rotate(10deg);
+        }
+
+        .avatar.skeptical .mouth {
+            transform: rotate(-5deg);
+        }
+
+        /*
+         * Angry
+         */
+
+        .avatar.angry {
+            background:
+                radial-gradient(
+                    circle at 35% 25%,
+                    #ffb19d,
+                    #ed684e 55%,
+                    #b93727
+                );
+            animation: angryShake .35s;
+        }
+
+        .avatar.angry .brow.left {
+            transform: rotate(25deg);
+        }
+
+        .avatar.angry .brow.right {
+            transform: rotate(-25deg);
+        }
+
+        .avatar.angry .mouth {
+            border-bottom: 0;
+            border-top: 6px solid #6f342a;
+            border-radius: 50%;
+        }
+
+        @keyframes angryShake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /*
+         * Failed
+         */
+
+        .avatar.failed {
+            filter: grayscale(.9) brightness(.55);
+            transform: rotate(-10deg);
+        }
+
+        .avatar-fail-cross {
+            display: none;
+            position: absolute;
+            z-index: 10;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            font-size: 90px;
+            font-weight: 900;
+        }
+
+        .avatar.failed + .avatar-fail-cross {
+            display: flex;
+        }
+
+        /*
+         * ============================================================
+         * BUTTONS
+         * ============================================================
+         */
+
+        .primary-button {
+            border: none;
+            background: var(--accent);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .primary-button:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            border: 2px solid var(--black);
+            background: transparent;
+            color: var(--black);
+            padding: 16px 32px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /*
+         * ============================================================
+         * SCREEN 2 — TRAINER
+         * ============================================================
+         */
+
+        .trainer-screen {
+            gap: 28px;
+        }
+
+        .candidate-message {
+            background: var(--black);
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px 36px;
+            font-size: 22px;
+            line-height: 1.45;
+        }
+
+        .candidate-label {
+            color: var(--accent);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .trainer-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .avatar-area {
+            text-align: center;
+        }
+
+        .emotion-label {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .status-area {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .errors-counter {
+            font-size: 25px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .error-list {
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 24px;
+            min-height: 150px;
+        }
+
+        .error-item {
+            margin-bottom: 15px;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .error-item::before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        .stage {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .stage-item {
+            flex: 1;
+            padding: 11px;
+            text-align: center;
+            background: var(--gray);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .stage-item.active {
+            background: var(--black);
+            color: white;
+        }
+
+        .stage-item.completed {
+            background: var(--accent);
+            color: white;
+        }
+
+        .microphone-area {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .mic-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(244,82,36,.25);
+            transition: .2s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .mic-button:hover {
+            transform: scale(1.04);
+        }
+
+        .mic-button.recording {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244,82,36,.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 25px rgba(244,82,36,0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(244,82,36,0);
+            }
+        }
+
+        .mic-hint {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--gray-dark);
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--gray-dark);
+        }
+
+        .timer strong {
+            color: var(--accent);
+        }
+
+        /*
+         * ============================================================
+         * SCREEN 3 — RESULTS
+         * ============================================================
+         */
+
+        .result-screen {
+            gap: 30px;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .result-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .result-title.success {
+            color: var(--success);
+        }
+
+        .result-title.failure {
+            color: var(--accent);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .result-card {
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+
+        .result-card h3 {
+            margin-top: 0;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .dialogue {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .dialogue-line {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.5;
+        }
+
+        .dialogue-line strong {
+            color: var(--accent);
+        }
+
+        .score {
+            font-size: 34px;
+            font-weight: 900;
+            margin: 10px 0 25px;
+        }
+
+        .recommendation {
+            padding: 16px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /*
+         * ============================================================
+         * RESPONSIVE
+         * ============================================================
+         */
+
+        @media (max-width: 800px) {
+
+            .screen {
+                padding: 24px;
+            }
+
+            .trainer-main {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .avatar-wrapper {
+                width: 220px;
+                height: 220px;
+            }
+
+            .avatar {
+                width: 190px;
+                height: 190px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .result-title {
+                font-size: 36px;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .candidate-message {
+                font-size: 18px;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ============================================================
+         SCREEN 1
+         ============================================================ -->
+
+    <section id="startScreen" class="screen start-screen active">
+
+        <div class="logo">
+            Голосовой тренажер
+        </div>
+
+        <h1 class="start-title">
+            3 шага<br>
+            <span>к успеху</span>
+        </h1>
+
+        <div class="avatar-wrapper">
+
+            <div id="startAvatar" class="avatar neutral">
+                <div class="avatar-face">
+
+                    <div class="brow left"></div>
+                    <div class="brow right"></div>
+
+                    <div class="eye left">
+                        <div class="pupil"></div>
+                    </div>
+
+                    <div class="eye right">
+                        <div class="pupil"></div>
+                    </div>
+
+                    <div class="mouth"></div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <p class="start-description">
+            Тебе предстоит вести диалог с сомневающимся кандидатом.
+            Твоя задача — пройти три этапа:
+            <b>Понять → Присоединиться → Преодолеть.</b>
+        </p>
+
+        <div class="rules">
+
+            <div class="rules-title">
+                Перед началом
+            </div>
+
+            <ul>
+                <li>На разговор отводится 60 секунд молчания.</li>
+                <li>У тебя есть только 2 допустимые ошибки.</li>
+                <li>Запрещены слова «Почему» и «Зачем».</li>
+                <li>Не используй «Да, но...».</li>
+                <li>Не переходи к аргументам без связки.</li>
+                <li>Не груби и не говори «Пока».</li>
+            </ul>
+
+        </div>
+
+        <br>
+
+        <button
+            id="startButton"
+            class="primary-button">
+            Начать звонок
+        </button>
+
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 2
+         ============================================================ -->
+
+    <section id="trainerScreen" class="screen trainer-screen">
+
+        <div class="candidate-message">
+
+            <div class="candidate-label">
+                Кандидат
+            </div>
+
+            <div id="candidateText">
+                ...
+            </div>
+
+        </div>
+
+
+        <div class="trainer-main">
+
+            <div class="avatar-area">
+
+                <div class="avatar-wrapper">
+
+                    <div id="trainerAvatar" class="avatar neutral">
+
+                        <div class="avatar-face">
+
+                            <div class="brow left"></div>
+                            <div class="brow right"></div>
+
+                            <div class="eye left">
+                                <div class="pupil"></div>
+                            </div>
+
+                            <div class="eye right">
+                                <div class="pupil"></div>
+                            </div>
+
+                            <div class="mouth"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="avatar-fail-cross">
+                        ×
+                    </div>
+
+                </div>
+
+                <div id="emotionLabel" class="emotion-label">
+                    😐 Нейтральный
+                </div>
+
+            </div>
+
+
+            <div class="status-area">
+
+                <div class="stage">
+
+                    <div id="stage1" class="stage-item active">
+                        1. Понять
+                    </div>
+
+                    <div id="stage2" class="stage-item">
+                        2. Присоединиться
+                    </div>
+
+                    <div id="stage3" class="stage-item">
+                        3. Преодолеть
+                    </div>
+
+                </div>
+
+
+                <div id="errorsCounter" class="errors-counter">
+                    Ошибок: 0 / 2
+                </div>
+
+
+                <div id="errorList" class="error-list">
+
+                    <div style="color:#777">
+                        Здесь появятся ошибки и подсказки.
+                    </div>
+
+                </div>
+
+
+                <div class="timer">
+                    Молчание:
+                    <strong id="timerValue">60</strong> сек.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="microphone-area">
+
+            <button
+                id="micButton"
+                class="mic-button"
+                aria-label="Запись">
+                🎙
+            </button>
+
+            <div class="mic-hint">
+                Удерживай для записи
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 3
+         ============================================================ -->
+
+    <section id="resultScreen" class="screen result-screen">
+
+        <div class="result-header">
+
+            <h1
+                id="resultTitle"
+                class="result-title">
+                УСПЕХ!
+            </h1>
+
+            <div id="resultStatus">
+                Кандидат согласился
+            </div>
+
+        </div>
+
+
+        <div class="results-grid">
+
+            <div class="result-card">
+
+                <h3>
+                    Скрипт диалога
+                </h3>
+
+                <div
+                    id="dialogueResult"
+                    class="dialogue">
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>
+                    Оценка
+                </h3>
+
+                <div
+                    id="scoreResult"
+                    class="score">
+                    0 / 2
+                </div>
+
+                <h3>
+                    Рекомендации
+                </h3>
+
+                <div id="recommendations">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-actions">
+
+            <button
+                id="retryButton"
+                class="primary-button">
+                Пройти еще раз
+            </button>
+
+            <button
+                id="finishButton"
+                class="secondary-button">
+                Завершить
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+/*
+ * ================================================================
+ * TRAINER LOGIC
+ * ================================================================
+ */
+
+const scenarios = [
+    {
+        id: 1,
+        objection:
+            "Мне не подходит ваше вознаграждение, у конкурентов на 20% больше.",
+        keywords: [
+            "вознаграждение",
+            "зарплат",
+            "деньг",
+            "оплат",
+            "конкурент"
+        ]
+    },
+
+    {
+        id: 2,
+        objection:
+            "Слышал, что у вас кормят плохо, а я привык к хорошей еде.",
+        keywords: [
+            "еда",
+            "питани",
+            "корм",
+            "столов",
+            "обед"
+        ]
+    },
+
+    {
+        id: 3,
+        objection:
+            "Сменный график 2/2 меня не устраивает, я хочу только 5/2.",
+        keywords: [
+            "график",
+            "смен",
+            "2/2",
+            "5/2",
+            "расписани"
+        ]
+    },
+
+    {
+        id: 4,
+        objection:
+            'Я не хочу работать на компанию "Азот"!',
+        keywords: [
+            "азот",
+            "компани",
+            "работ"
+        ]
+    },
+
+    {
+        id: 5,
+        objection:
+            "Мне уже предложили больше денег в другом месте.",
+        keywords: [
+            "деньг",
+            "зарплат",
+            "предлож",
+            "оплат"
+        ]
+    }
+];
+
+
+/*
+ * ================================================================
+ * STATE
+ * ================================================================
+ */
+
+let currentScenario = null;
+
+let errors = 0;
+
+let currentStage = 1;
+
+let silenceTimer = null;
+
+let silenceSeconds = 60;
+
+let isRecording = false;
+
+let recognition = null;
+
+let dialogue = [];
+
+let mistakes = [];
+
+let stage1Passed = false;
+
+let stage2Passed = false;
+
+let stage3Passed = false;
+
+
+/*
+ * ================================================================
+ * DOM
+ * ================================================================
+ */
+
+const startScreen =
+    document.getElementById("startScreen");
+
+const trainerScreen =
+    document.getElementById("trainerScreen");
+
+const resultScreen =
+    document.getElementById("resultScreen");
+
+const candidateText =
+    document.getElementById("candidateText");
+
+const trainerAvatar =
+    document.getElementById("trainerAvatar");
+
+const emotionLabel =
+    document.getElementById("emotionLabel");
+
+const errorsCounter =
+    document.getElementById("errorsCounter");
+
+const errorList =
+    document.getElementById("errorList");
+
+const timerValue =
+    document.getElementById("timerValue");
+
+const micButton =
+    document.getElementById("micButton");
+
+const resultTitle =
+    document.getElementById("resultTitle");
+
+const resultStatus =
+    document.getElementById("resultStatus");
+
+const dialogueResult =
+    document.getElementById("dialogueResult");
+
+const scoreResult =
+    document.getElementById("scoreResult");
+
+const recommendations =
+    document.getElementById("recommendations");
+
+
+/*
+ * ================================================================
+ * RANDOM SCENARIO
+ * ================================================================
+ */
+
+function getRandomScenario() {
+
+    const index =
+        Math.floor(Math.random() * scenarios.length);
+
+    return scenarios[index];
+}
+
+
+/*
+ * ================================================================
+ * SCREEN MANAGEMENT
+ * ================================================================
+ */
+
+function showScreen(screen) {
+
+    startScreen.classList.remove("active");
+    trainerScreen.classList.remove("active");
+    resultScreen.classList.remove("active");
+
+    screen.classList.add("active");
+}
+
+
+/*
+ * ================================================================
+ * AVATAR
+ * ================================================================
+ */
+
+function setEmotion(emotion) {
+
+    trainerAvatar.className =
+        "avatar " + emotion;
+
+    const emotions = {
+
+        neutral: "😐 Нейтральный",
+
+        happy: "😊 Доброжелательный",
+
+        skeptical: "🤨 Скептический",
+
+        angry: "😤 Недовольный",
+
+        veryAngry: "😡 Злой",
+
+        failed: "💀 Провал"
+
+    };
+
+    emotionLabel.textContent =
+        emotions[emotion] || emotions.neutral;
+}
+
+
+/*
+ * ================================================================
+ * ERROR
+ * ================================================================
+ */
+
+function registerError(reason) {
+
+    errors++;
+
+    mistakes.push(reason);
+
+    errorsCounter.textContent =
+        `Ошибок: ${errors} / 2`;
+
+    renderErrors();
+
+    /*
+     * 1-я ошибка
+     */
+
+    if (errors === 1) {
+
+        setEmotion("angry");
+
+    }
+
+    /*
+     * 2-я ошибка
+     */
+
+    else if (errors === 2) {
+
+        setEmotion("veryAngry");
+
+    }
+
+    /*
+     * 3-я ошибка = провал
+     */
+
+    else {
+
+        failCall(reason);
+    }
+}
+
+
+function renderErrors() {
+
+    if (!mistakes.length) {
+
+        errorList.innerHTML =
+            `<div style="color:#777">
+                Здесь появятся ошибки и подсказки.
+            </div>`;
+
+        return;
+    }
+
+    errorList.innerHTML =
+        mistakes
+            .map(
+                mistake =>
+                    `<div class="error-item">
+                        ${mistake}
+                    </div>`
+            )
+            .join("");
+}
+
+
+/*
+ * ================================================================
+ * TIMER
+ * ================================================================
+ */
+
+function startSilenceTimer() {
+
+    clearInterval(silenceTimer);
+
+    silenceSeconds = 60;
+
+    timerValue.textContent =
+        silenceSeconds;
+
+    silenceTimer = setInterval(() => {
+
+        silenceSeconds--;
+
+        timerValue.textContent =
+            silenceSeconds;
+
+        if (silenceSeconds <= 0) {
+
+            clearInterval(silenceTimer);
+
+            failCall(
+                "Молчание больше 60 секунд"
+            );
+        }
+
+    }, 1000);
+}
+
+
+function resetSilenceTimer() {
+
+    clearInterval(silenceTimer);
+
+    startSilenceTimer();
+}
+
+
+/*
+ * ================================================================
+ * SPEECH RECOGNITION
+ * ================================================================
+ */
+
+function setupSpeechRecognition() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        console.warn(
+            "Speech Recognition не поддерживается."
+        );
+
+        return null;
+    }
+
+    const rec =
+        new SpeechRecognition();
+
+    rec.lang = "ru-RU";
+
+    rec.continuous = false;
+
+    rec.interimResults = false;
+
+    rec.maxAlternatives = 1;
+
+    rec.onstart = () => {
+
+        isRecording = true;
+
+        micButton.classList.add(
+            "recording"
+        );
+
+        micButton.textContent = "⏹";
+    };
+
+    rec.onend = () => {
+
+        isRecording = false;
+
+        micButton.classList.remove(
+            "recording"
+        );
+
+        micButton.textContent = "🎙";
+    };
+
+    rec.onerror = event => {
+
+        console.error(
+            "Speech error:",
+            event.error
+        );
+
+        isRecording = false;
+
+        micButton.classList.remove(
+            "recording"
+        );
+
+        micButton.textContent = "🎙";
+    };
+
+    rec.onresult = event => {
+
+        const transcript =
+            event.results[0][0].transcript;
+
+        processUserSpeech(
+            transcript
+        );
+    };
+
+    return rec;
+}
+
+
+/*
+ * ================================================================
+ * RECORDING
+ * ================================================================
+ */
+
+function startRecording() {
+
+    if (!recognition) {
+
+        alert(
+            "Браузер не поддерживает распознавание речи. Используй Chrome или Edge."
+        );
+
+        return;
+    }
+
+    resetSilenceTimer();
+
+    try {
+
+        recognition.start();
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+}
+
+
+function stopRecording() {
+
+    if (!recognition) return;
+
+    try {
+
+        recognition.stop();
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+}
+
+
+/*
+ * ================================================================
+ * TEXT ANALYSIS
+ * ================================================================
+ */
+
+function normalize(text) {
+
+    return text
+        .toLowerCase()
+        .replace(/[«»"!?.,:;]/g, "")
+        .trim();
+}
+
+
+/*
+ * Грубость
+ */
+
+function containsRudeness(text) {
+
+    const rudeWords = [
+
+        "пока",
+
+        "до свидания",
+
+        "отвали",
+
+        "заткнись",
+
+        "иди",
+
+        "мне всё равно",
+
+        "мне все равно",
+
+        "бред",
+
+        "чушь"
+
+    ];
+
+    const normalized =
+        normalize(text);
+
+    return rudeWords.some(
+        word =>
+            normalized.includes(word)
+    );
+}
+
+
+/*
+ * Запрещенные вопросы
+ */
+
+function containsForbiddenQuestion(text) {
+
+    const normalized =
+        normalize(text);
+
+    return (
+        normalized.includes("почему") ||
+        normalized.includes("зачем")
+    );
+}
+
+
+/*
+ * "Да, но..."
+ */
+
+function containsButPhrase(text) {
+
+    const normalized =
+        normalize(text);
+
+    const patterns = [
+
+        "да но",
+
+        "я понимаю но",
+
+        "я тебя услышал но",
+
+        "я вас услышал но",
+
+        "понимаю но"
+
+    ];
+
+    return patterns.some(
+        pattern =>
+            normalized.includes(pattern)
+    );
+}
+
+
+/*
+ * ================================================================
+ * STAGE 1 — UNDERSTAND
+ * ================================================================
+ */
+
+function isClarifyingQuestion(text) {
+
+    const normalized =
+        normalize(text);
+
+    const questionMarkers = [
+
+        "а на какую",
+
+        "а какой",
+
+        "а какое",
+
+        "что именно",
+
+        "с чем это связано",
+
+        "по какой причине",
+
+        "расскаж",
+
+        "что для вас",
+
+        "что для тебя",
+
+        "какие условия",
+
+        "какая причина",
+
+        "что вас",
+
+        "что тебя",
+
+        "что важно"
+
+    ];
+
+    return questionMarkers.some(
+        marker =>
+            normalized.includes(marker)
+    );
+}
+
+
+/*
+ * ================================================================
+ * STAGE 2 — JOIN
+ * ================================================================
+ */
+
+function isJoinPhrase(text) {
+
+    const normalized =
+        normalize(text);
+
+    const hasPraise = [
+
+        "круто",
+
+        "здорово",
+
+        "отлично",
+
+        "правильно",
+
+        "хорошо",
+
+        "мне нравится",
+
+        "ценю",
+
+        "это важно",
+
+        "хороший подход",
+
+        "понимаю твою позицию"
+
+    ].some(
+        phrase =>
+            normalized.includes(phrase)
+    );
+
+    const hasConnection =
+        normalized.includes(
+            "именно поэтому"
+        );
+
+    return (
+        hasPraise &&
+        hasConnection
+    );
+}
+
+
+/*
+ * ================================================================
+ * STAGE 3 — OVERCOME
+ * ================================================================
+ */
+
+function isOvercomePhrase(text) {
+
+    const normalized =
+        normalize(text);
+
+    const connectionWords = [
+
+        "именно поэтому",
+
+        "вот поэтому",
+
+        "исходя из этого"
+
+    ];
+
+    const hasConnection =
+        connectionWords.some(
+            phrase =>
+                normalized.includes(phrase)
+        );
+
+    /*
+     * Проверяем наличие предложения/
+     * аргумента после связки.
+     */
+
+    const hasOffer =
+        normalized.includes("предлагаю") ||
+        normalized.includes("рекомендую") ||
+        normalized.includes("приглашаю") ||
+        normalized.includes("проект") ||
+        normalized.includes("ваканс") ||
+        normalized.includes("услов");
+
+    return (
+        hasConnection &&
+        hasOffer
+    );
+}
+
+
+/*
+ * ================================================================
+ * MAIN SPEECH PROCESSOR
+ * ================================================================
+ */
+
+function processUserSpeech(text) {
+
+    if (!text) return;
+
+    resetSilenceTimer();
+
+    dialogue.push({
+        speaker: "Ты",
+        text: text
+    });
+
+    /*
+     * Грубость
+     */
+
+    if (containsRudeness(text)) {
+
+        failCall(
+            "Грубость или некорректное завершение разговора"
+        );
+
+        return;
+    }
+
+
+    /*
+     * Почему / Зачем
+     */
+
+    if (
+        containsForbiddenQuestion(text)
+    ) {
+
+        registerError(
+            'Использовано запрещенное слово «Почему» или «Зачем».'
+        );
+
+        candidateResponse(
+            "Я не обязан объяснять причины. Ты меня допрашиваешь."
+        );
+
+        return;
+    }
+
+
+    /*
+     * Да, но
+     */
+
+    if (
+        containsButPhrase(text)
+    ) {
+
+        registerError(
+            'Использована конструкция «Да, но...» вместо присоединения.'
+        );
+
+        candidateResponse(
+            "Если ты понимаешь, зачем споришь?"
+        );
+
+        return;
+    }
+
+
+    /*
+     * ЭТАП 1
+     */
+
+    if (
+        currentStage === 1
+    ) {
+
+        if (
+            isClarifyingQuestion(text)
+        ) {
+
+            stage1Passed = true;
+
+            currentStage = 2;
+
+            updateStages();
+
+            setEmotion("skeptical");
+
+            candidateResponse(
+                "Да, понимаю. Для меня важно разобраться в этом вопросе."
+            );
+
+            return;
+
+        } else {
+
+            registerError(
+                "Не задан открытый уточняющий вопрос на этапе «Понять»."
+            );
+
+            candidateResponse(
+                "Ты даже не спросил, что именно мне не нравится. Ты просто впариваешь."
+            );
+
+            return;
+        }
+    }
+
+
+    /*
+     * ЭТАП 2
+     */
+
+    if (
+        currentStage === 2
+    ) {
+
+        if (
+            isJoinPhrase(text)
+        ) {
+
+            stage2Passed = true;
+
+            currentStage = 3;
+
+            updateStages();
+
+            setEmotion("happy");
+
+            candidateResponse(
+                "Хм... ты меня слушаешь. Это приятно."
+            );
+
+            return;
+
+        } else {
+
+            registerError(
+                "Не найдено присоединение: нужна похвала + «Именно поэтому»."
+            );
+
+            candidateResponse(
+                "Я пока не чувствую, что ты действительно услышал мою позицию."
+            );
+
+            return;
+        }
+    }
+
+
+    /*
+     * ЭТАП 3
+     */
+
+    if (
+        currentStage === 3
+    ) {
+
+        if (
+            isOvercomePhrase(text)
+        ) {
+
+            stage3Passed = true;
+
+            setEmotion("happy");
+
+            candidateResponse(
+                "Ладно. Ты меня услышал. Давай попробуем."
+            );
+
+            setTimeout(
+                () => successCall(),
+                1200
+            );
+
+            return;
+
+        } else {
+
+            registerError(
+                "Перед аргументацией не использована логическая связка."
+            );
+
+            candidateResponse(
+                "Я не вижу связи между моим сомнением и твоими словами."
+            );
+
+            return;
+        }
+    }
+}
+
+
+/*
+ * ================================================================
+ * CANDIDATE RESPONSE
+ * ================================================================
+ */
+
+function candidateResponse(text) {
+
+    dialogue.push({
+        speaker: "Кандидат",
+        text: text
+    });
+
+    candidateText.textContent =
+        `«${text}»`;
+
+    /*
+     * Озвучиваем кандидата
+     */
+
+    speakCandidate(text);
+}
+
+
+/*
+ * ================================================================
+ * TEXT TO SPEECH
+ * ================================================================
+ */
+
+function speakCandidate(text) {
+
+    if (!("speechSynthesis" in window))
+        return;
+
+    speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+    utterance.lang = "ru-RU";
+
+    utterance.rate = .95;
+
+    utterance.pitch = 1;
+
+    /*
+     * Меняем эмоциональную подачу
+     */
+
+    if (errors === 0) {
+
+        utterance.rate = .95;
+
+    } else if (errors === 1) {
+
+        utterance.rate = 1.05;
+        utterance.pitch = .9;
+
+    } else {
+
+        utterance.rate = 1.1;
+        utterance.pitch = .8;
+    }
+
+    speechSynthesis.speak(
+        utterance
+    );
+}
+
+
+/*
+ * ================================================================
+ * STAGES UI
+ * ================================================================
+ */
+
+function updateStages() {
+
+    const stages = [
+        document.getElementById("stage1"),
+        document.getElementById("stage2"),
+        document.getElementById("stage3")
+    ];
+
+    stages.forEach(
+        stage =>
+            stage.classList.remove(
+                "active",
+                "completed"
+            )
+    );
+
+    if (currentStage === 1) {
+
+        stages[0].classList.add(
+            "active"
+        );
+
+    }
+
+    if (currentStage === 2) {
+
+        stages[0].classList.add(
+            "completed"
+        );
+
+        stages[1].classList.add(
+            "active"
+        );
+
+    }
+
+    if (currentStage === 3) {
+
+        stages[0].classList.add(
+            "completed"
+        );
+
+        stages[1].classList.add(
+            "completed"
+        );
+
+        stages[2].classList.add(
+            "active"
+        );
+    }
+}
+
+
+/*
+ * ================================================================
+ * START CALL
+ * ================================================================
+ */
+
+function startCall() {
+
+    currentScenario =
+        getRandomScenario();
+
+    errors = 0;
+
+    currentStage = 1;
+
+    dialogue = [];
+
+    mistakes = [];
+
+    stage1Passed = false;
+
+    stage2Passed = false;
+
+    stage3Passed = false;
+
+    errorsCounter.textContent =
+        "Ошибок: 0 / 2";
+
+    errorList.innerHTML =
+        `<div style="color:#777">
+            Здесь появятся ошибки и подсказки.
+        </div>`;
+
+    setEmotion("neutral");
+
+    updateStages();
+
+    candidateText.textContent =
+        `«${currentScenario.objection}»`;
+
+    dialogue.push({
+        speaker: "Кандидат",
+        text: currentScenario.objection
+    });
+
+    showScreen(
+        trainerScreen
+    );
+
+    startSilenceTimer();
+
+    /*
+     * Кандидат произносит первое возражение
+     */
+
+    setTimeout(
+        () =>
+            speakCandidate(
+                currentScenario.objection
+            ),
+        500
+    );
+}
+
+
+/*
+ * ================================================================
+ * FAILURE
+ * ================================================================
+ */
+
+function failCall(reason) {
+
+    clearInterval(
+        silenceTimer
+    );
+
+    if (recognition) {
+
+        try {
+            recognition.stop();
+        } catch (e) {}
+    }
+
+    setEmotion("failed");
+
+    const response =
+        reason.includes("Молчание")
+            ? "Алло? Ты там? Я перезвоню позже."
+            : "Это не профессионально. Я заканчиваю разговор.";
+
+    candidateResponse(response);
+
+    setTimeout(
+        () => showResults(false),
+        1000
+    );
+}
+
+
+/*
+ * ================================================================
+ * SUCCESS
+ * ================================================================
+ */
+
+function successCall() {
+
+    clearInterval(
+        silenceTimer
+    );
+
+    showResults(true);
+}
+
+
+/*
+ * ================================================================
+ * RESULTS
+ * ================================================================
+ */
+
+function showResults(success) {
+
+    clearInterval(
+        silenceTimer
+    );
+
+    showScreen(
+        resultScreen
+    );
+
+    if (success) {
+
+        resultTitle.textContent =
+            "УСПЕХ!";
+
+        resultTitle.className =
+            "result-title success";
+
+        resultStatus.textContent =
+            "Кандидат согласился";
+
+    } else {
+
+        resultTitle.textContent =
+            "ПРОВАЛ";
+
+        resultTitle.className =
+            "result-title failure";
+
+        resultStatus.textContent =
+            "Кандидат прервал разговор";
+    }
+
+
+    scoreResult.textContent =
+        `Ошибок: ${errors} / 2`;
+
+
+    renderDialogue();
+
+    renderRecommendations();
+}
+
+
+/*
+ * ================================================================
+ * DIALOGUE
+ * ================================================================
+ */
+
+function renderDialogue() {
+
+    dialogueResult.innerHTML =
+        dialogue
+            .map(
+                line => `
+                    <div class="dialogue-line">
+                        <strong>
+                            ${line.speaker}:
+                        </strong>
+                        «${escapeHTML(line.text)}»
+                    </div>
+                `
+            )
+            .join("");
+}
+
+
+/*
+ * ================================================================
+ * RECOMMENDATIONS
+ * ================================================================
+ */
+
+function renderRecommendations() {
+
+    const tips = [];
+
+
+    if (
+        mistakes.some(
+            x =>
+                x.includes("Почему") ||
+                x.includes("Зачем")
+        )
+    ) {
+
+        tips.push(
+            'Замени «Почему» на «С чем это связано» — так ты звучишь лояльнее и проявляешь уважение.'
+        );
+    }
+
+
+    if (
+        mistakes.some(
+            x =>
+                x.includes("Да, но")
+        )
+    ) {
+
+        tips.push(
+            'Вместо «Да, но...» используй похвалу + «Именно поэтому». Так кандидат чувствует, что его услышали.'
+        );
+    }
+
+
+    if (
+        !stage1Passed
+    ) {
+
+        tips.push(
+            'На этапе «Понять» обязательно задай открытый вопрос и выясни, что именно важно кандидату.'
+        );
+    }
+
+
+    if (
+        !stage3Passed
+    ) {
+
+        tips.push(
+            'Перед аргументацией используй «Именно поэтому», «Вот поэтому» или «Исходя из этого».'
+        );
+    }
+
+
+    if (
+        mistakes.some(
+            x =>
+                x.includes("Грубость")
+        )
+    ) {
+
+        tips.push(
+            'Никогда не завершай разговор грубо. Даже сложный кандидат должен получить профессиональный ответ.'
+        );
+    }
+
+
+    if (
+        tips.length === 0
+    ) {
+
+        tips.push(
+            "Отличная работа. Ты последовательно прошел все три этапа: Понять → Присоединиться → Преодолеть."
+        );
+    }
+
+
+    recommendations.innerHTML =
+        tips
+            .map(
+                tip =>
+                    `<div class="recommendation">
+                        📌 ${tip}
+                    </div>`
+            )
+            .join("");
+}
+
+
+/*
+ * ================================================================
+ * SECURITY / HTML ESCAPE
+ * ================================================================
+ */
+
+function escapeHTML(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/*
+ * ================================================================
+ * EVENTS
+ * ================================================================
+ */
+
+document
+    .getElementById("startButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            recognition =
+                setupSpeechRecognition();
+
+            startCall();
+        }
+    );
+
+
+/*
+ * Кнопка микрофона:
+ *
+ * desktop:
+ * mousedown / mouseup
+ *
+ * mobile:
+ * touchstart / touchend
+ */
+
+micButton.addEventListener(
+    "mousedown",
+    event => {
+
+        event.preventDefault();
+
+        startRecording();
+    }
+);
+
+micButton.addEventListener(
+    "mouseup",
+    event => {
+
+        event.preventDefault();
+
+        stopRecording();
+    }
+);
+
+micButton.addEventListener(
+    "mouseleave",
+    () => {
+
+        if (isRecording)
+            stopRecording();
+    }
+);
+
+
+micButton.addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        startRecording();
+    },
+    {
+        passive: false
+    }
+);
+
+
+micButton.addEventListener(
+    "touchend",
+    event => {
+
+        event.preventDefault();
+
+        stopRecording();
+    },
+    {
+        passive: false
+    }
+);
+
+
+/*
+ * Еще раз
+ */
+
+document
+    .getElementById("retryButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            startCall();
+        }
+    );
+
+
+/*
+ * Завершить
+ */
+
+document
+    .getElementById("finishButton")
+    .addEventListener(
+        "click",
+        () => {
+
+            clearInterval(
+                silenceTimer
+            );
+
+            if (
+                "speechSynthesis"
+                in window
+            ) {
+                speechSynthesis.cancel();
+            }
+
+            showScreen(
+                startScreen
+            );
+        }
+    );
+
+
+/*
+ * ================================================================
+ * INIT
+ * ================================================================
+ */
+
+updateStages();
+
+</script>
+
+</body>
+</html>
